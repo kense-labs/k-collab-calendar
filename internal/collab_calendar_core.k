@@ -1,4 +1,4 @@
-namespace core;
+namespace collab_calendar_core;
 
 import std;
 

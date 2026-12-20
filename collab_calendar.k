@@ -1,7 +1,7 @@
 namespace collab_calendar;
 
 import std;
-import .internal.core;
+import .internal.collab_calendar_core;
 
 struct ConflictReport {
     ok:             bool = false,
@@ -21,7 +21,7 @@ fn find_conflicts(starts: const i64[:], ends: const i64[:], n: i64) -> ConflictR
         return ConflictReport { ok: false, rc: 1, .. };
     }
     for i in 0..n {
-        if !core::valid_slot(starts[i], ends[i]) {
+        if !collab_calendar_core::valid_slot(starts[i], ends[i]) {
             return ConflictReport { ok: false, rc: 2, .. };
         }
     }
