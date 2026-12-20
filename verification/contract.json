@@ -1,0 +1,8 @@
+{
+  "scope": "共享日程冲突检测器，采用半开区间 [start, end) 精确检测成对重叠会议（首尾相接不算冲突），拒绝倒置时段。",
+  "domain": "重叠、背靠背相接与倒置会议时段共 16 组日程冲突验证。",
+  "mutant": [
+    "            if starts[i] < ends[j] && starts[j] < ends[i] {",
+    "            if starts[i] <= ends[j] && starts[j] <= ends[i] {"
+  ]
+}
