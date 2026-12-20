@@ -13,5 +13,10 @@ fn main() {
     let bad = collab_calendar::find_conflicts(bs[..], be[..], 1);
     assert(!bad.ok && bad.rc == 2);
     assert(collab_calendar::calendar_diagnostic(bad.rc) == "invalid_meeting_interval");
+
+    let b1 = collab_calendar::find_conflicts(s1[..], e1[..], 0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(collab_calendar::calendar_diagnostic(0) == "ok");
+    assert(collab_calendar::calendar_diagnostic(1) == "empty_calendar_list");
     print("E2E OK");
 }
