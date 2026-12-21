@@ -10,13 +10,13 @@ struct ConflictReport {
     has_conflict:   bool = false,
 }
 
-fn calendar_diagnostic(rc: i64) -> const u8[:] {
+inline fn calendar_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_calendar_list"; }
     return "invalid_meeting_interval";
 }
 
-fn find_conflicts(starts: const i64[:], ends: const i64[:], n: i64) -> ConflictReport {
+inline fn find_conflicts(starts: const i64[:], ends: const i64[:], n: i64) -> ConflictReport {
     if n <= 0 || n > 16 || n > starts.len || n > ends.len {
         return ConflictReport { ok: false, rc: 1, .. };
     }
